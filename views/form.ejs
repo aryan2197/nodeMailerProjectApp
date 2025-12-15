@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Mail</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    form input, form textarea, form button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    form input:focus, form textarea:focus {
+      border-color: #2575fc;
+      box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    button {
+      background: #2575fc;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #1e63d9;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      display: none;
+      margin-top: -5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📧 Send Mail</h2>
+    <form id="mailForm" method="post" action="/">
+      <input type="email" id="email" name="email" placeholder="Enter recipient email" required>
+      <div id="emailError" class="error">Please enter a valid email</div>
+
+      <input type="text" id="subject" name="subject" placeholder="Subject" required>
+      <div id="subjectError" class="error">Subject cannot be empty</div>
+
+      <textarea id="content" name="text" placeholder="Write your content here..." required></textarea>
+      <div id="contentError" class="error">Content cannot be empty</div>
+
+      <button type="submit">Send Mail</button>
+    </form>
+  </div>
+
+ 
